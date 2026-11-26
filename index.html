@@ -34,6 +34,7 @@ LAYOUT  pinned full-screen scenes; photo beside the card on desktop, stacked on 
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
 body{margin:0;background:var(--bg);color:var(--ivory);font:300 16px/1.6 var(--body);overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -396,6 +397,7 @@ address{font-style:normal;font:400 22px/1.4 var(--display);margin-bottom:14px}
   <span>Prototype · photos from the Balaji Jewels catalogue</span>
 </footer>
 
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js" async id="lenis-js"></script>
 <script>
 {
   const WA = '918830719540';
@@ -457,13 +459,16 @@ address{font-style:normal;font:400 22px/1.4 var(--display);margin-bottom:14px}
   let ticking = false;
   function frame() {
     ticking = false;
+    /* all layout reads first, then writes: no forced style recalc per scene */
     const vh = innerHeight;
     const max = document.documentElement.scrollHeight - vh;
+    const vTop = visit.getBoundingClientRect().top;
+    const r = hero.getBoundingClientRect();
+    const rects = scenes.map(s => s.getBoundingClientRect());
     prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    nav.classList.toggle('solid', visit.getBoundingClientRect().top < 90);
+    nav.classList.toggle('solid', vTop < 90);
 
     /* hero */
-    const r = hero.getBoundingClientRect();
     if (r.bottom > 0) {
       const p = clamp(-r.top / (r.height - vh));
       const k = ease(clamp(p / .5)), t = clamp(p / .26);
@@ -482,15 +487,15 @@ address{font-style:normal;font:400 22px/1.4 var(--display);margin-bottom:14px}
     }
 
     /* product scenes */
-    for (const s of scenes) {
-      const b = s.getBoundingClientRect();
-      if (b.bottom < -40 || b.top > vh + 40) continue;
+    scenes.forEach((s, i) => {
+      const b = rects[i];
+      if (b.bottom < -40 || b.top > vh + 40) return;
       const e = reduce ? 1 : ease(clamp((vh - b.top) / (vh * .95)));
       const p = clamp(-b.top / (b.height - vh));
       s.style.setProperty('--e', e.toFixed(4));
       s.style.setProperty('--p', p.toFixed(4));
       s.classList.toggle('on', e > .55);
-    }
+    });
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
 
@@ -503,7 +508,15 @@ address{font-style:normal;font:400 22px/1.4 var(--display);margin-bottom:14px}
   document.querySelectorAll('[data-scene]').forEach(el => { vis.observe(el); navObs.observe(el); });
 
   const relayout = () => { measure(); frame(); };
+  /* native scroll until Lenis (async, never blocks first paint) arrives; then smooth wheel scroll.
+     Touch keeps native momentum, reduced motion is honoured by Lenis, and Lenis reports every
+     scroll (smoothed or native) in-frame, so the scene draws with zero lag. */
   addEventListener('scroll', req, { passive: true });
+  const smooth = () => {
+    removeEventListener('scroll', req);
+    new Lenis({ autoRaf: true, anchors: true }).on('scroll', frame);
+  };
+  if (window.Lenis) smooth(); else document.getElementById('lenis-js').addEventListener('load', smooth);
   addEventListener('resize', relayout);
   desk.addEventListener('change', relayout);
   if (document.fonts) document.fonts.ready.then(relayout);
