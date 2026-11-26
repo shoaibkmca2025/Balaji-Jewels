@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04110c">
+<title>Balaji Jewels</title>
+<meta name="description" content="Balaji Jewels, Nashik — CZ diamond necklace sets and earrings for every occasion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/*
+VOICE   quiet jeweller's-counter luxury: few words, lots of velvet
+IDEA    a velvet display case opened one tray at a time under a spotlight
+PICTURE the catalogue's own photos on green velvet, feathered into the page, with live glints
+COLOUR  velvet green-black, antique gold, ivory; each piece glows in its stone's colour
+TYPE    Cinzel (the catalogue cover's lettering) + Cormorant Garamond + Jost
+LAYOUT  pinned full-screen scenes; photo beside the card on desktop, stacked on phones
+*/
+:root{
+  color-scheme:dark;
+  --bg:#04110c;--bg2:#0b261c;
+  --gold:#d6b26e;--gold-hi:#f1dca6;--gold-lo:#8a6d35;
+  --ivory:#f4ecdb;--mist:#a7bbb0;
+  --line:rgba(214,178,110,.26);
+  --brand:"Cinzel","Trajan Pro",Georgia,serif;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(16px,5vw,72px);
+  --cw:min(30rem,38vw);
+  --nav:60px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ivory);font:300 16px/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+::selection{background:var(--gold);color:var(--bg)}
+
+/* ambient velvet + grain */
+.base{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 45%,var(--bg2),var(--bg) 75%)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:45;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));transform-origin:0 50%;transform:scaleX(0)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--gut);
+  background:linear-gradient(rgba(4,17,12,.92),rgba(4,17,12,0))}
+.brand{font:600 18px/1 var(--brand);letter-spacing:.1em;color:var(--gold-hi);text-decoration:none;white-space:nowrap}
+.nav.solid{background:rgba(4,17,12,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{transition:background .4s,box-shadow .4s}
+.nav ul{display:none;list-style:none;margin:0 auto 0 0;padding:0 0 0 36px;gap:26px}
+.nav ul a{font-size:14px;text-decoration:none;color:var(--mist);transition:color .3s}
+.nav ul a:hover,.nav ul a.active{color:var(--gold-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  font:500 15px/1 var(--body);color:#1b1407;background:linear-gradient(135deg,var(--gold-hi),var(--gold));
+  box-shadow:0 8px 26px rgba(214,178,110,.22),inset 0 0 0 1px rgba(255,240,200,.4);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(214,178,110,.32),inset 0 0 0 1px rgba(255,240,200,.6)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{background:transparent;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+/* shared scene machinery */
+main{position:relative;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fig{container-type:size;display:grid;place-items:center;position:relative}
+.photo{position:relative;width:min(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);will-change:transform}
+.photo img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 90%,transparent);
+  mask-composite:intersect}
+.halo{position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(50% 46% at 50% 48%,var(--tone),transparent 72%);opacity:var(--e,1)}
+.spark{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);pointer-events:none;mix-blend-mode:screen;
+  opacity:0;animation:tw 3.2s var(--d) infinite ease-in-out}
+.spark svg{width:100%;height:100%;display:block}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(40deg)}62%{opacity:0;transform:scale(.35) rotate(80deg)}}
+.idle .spark{animation-play-state:paused}
+
+/* card */
+.card{position:relative;z-index:3;opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
+.on .card,.done .card{opacity:1;pointer-events:auto}
+.kind{margin:0 0 10px;font:italic 400 20px/1.2 var(--display);color:var(--gold)}
+.card h2{margin:0 0 14px;font:400 clamp(32px,3.6vw,52px)/1.05 var(--display);text-wrap:balance}
+.desc{margin:0 0 22px;color:var(--mist);max-width:28rem}
+.meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:18px;margin-bottom:22px;border-top:1px solid var(--line)}
+.code{position:relative;font:500 15px/1 var(--brand);letter-spacing:.08em;color:var(--gold-hi);padding:8px 16px;border:1px solid var(--gold-lo);border-radius:2px;background:rgba(4,17,12,.6)}
+.code::before,.code::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:var(--gold);transform:translateY(-50%) rotate(45deg)}
+.code::before{left:-4px}.code::after{right:-4px}
+.price{font:500 34px/1 var(--display);color:var(--ivory);font-variant-numeric:lining-nums;white-space:nowrap}
+.card>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.on .card>*,.done .card>*{opacity:1;transform:none}
+.card>:nth-child(2){transition-delay:.07s}.card>:nth-child(3){transition-delay:.14s}
+.card>:nth-child(4){transition-delay:.21s}.card>:nth-child(5){transition-delay:.28s}
+
+/* hero */
+.hero{position:relative;height:260vh;height:260svh}
+.hero .fig{position:absolute;left:0;right:0;top:var(--nav);bottom:34svh}
+.hero .photo{transform-origin:50% 40%}
+.spot{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,40%),transparent 0,transparent var(--r,30vmin),rgba(4,17,12,.95) calc(var(--r,30vmin) * 1.75 + 30px))}
+.intro{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:max(20px,4svh);text-align:center}
+.intro .where{margin:0 0 6px;font:italic 400 20px/1.2 var(--display);color:var(--gold)}
+.intro h1{margin:0;font:600 clamp(30px,8.8vw,56px)/1.05 var(--brand);letter-spacing:.04em;color:var(--gold-hi);text-shadow:0 0 40px rgba(214,178,110,.28)}
+.intro .tag{margin:10px 0 0;font:italic 400 22px/1.25 var(--display);color:var(--ivory)}
+.intro .note{margin:8px auto 0;color:var(--mist);max-width:26rem}
+.hint{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;font-size:13px;color:var(--mist)}
+.hint i{width:1px;height:30px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro>*{animation:rise 1.2s var(--ease) both}
+.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}.intro>:nth-child(5){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hero .card{position:absolute;left:12px;right:12px;bottom:12px}
+
+/* trust ribbon */
+.ribbon{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:rgba(4,17,12,.7);padding:16px 0}
+.track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.track span{display:flex;align-items:center;gap:22px;padding-right:22px;font:italic 400 22px/1 var(--display);color:var(--gold-hi);white-space:nowrap}
+.track b{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* product scenes */
+.scene{height:210vh;height:210svh}
+.scene .stage{display:flex;flex-direction:column;gap:10px;padding:calc(var(--nav) + 2px) 12px 12px}
+.scene .fig{flex:1 1 auto;min-height:0}
+.scene .photo{transform:translate3d(0,calc((1 - var(--e,1)) * 14vh - var(--p,0) * 3vh),0) scale(calc(.82 + .18 * var(--e,1) + .05 * var(--p,0))) rotate(calc((1 - var(--e,1)) * var(--tilt)));
+  opacity:calc(.2 + .8 * var(--e,1))}
+.ghost-code{position:absolute;z-index:0;left:0;top:calc(var(--nav) + 4svh);white-space:nowrap;pointer-events:none;
+  font:600 34vw/1 var(--brand);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(214,178,110,.2);
+  transform:translateX(calc((.45 - var(--p,0)) * 30vw));opacity:var(--e,1)}
+.scene .card{flex:none}
+
+/* phones: card becomes a frosted panel */
+@media (max-width:899px),(orientation:portrait){
+  .card{padding:18px 18px 16px;border:1px solid rgba(214,178,110,.2);border-radius:16px;
+    background:linear-gradient(180deg,rgba(9,30,22,.72),rgba(4,17,12,.9));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .kind{font-size:18px;margin-bottom:6px}
+  .card h2{font-size:30px;margin-bottom:8px}
+  .desc{font-size:15px;line-height:1.5;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{padding-top:12px;margin-bottom:14px;gap:14px}
+  .price{font-size:28px}
+  .card .btn{width:100%}
+  .nav .btn span{display:none}
+  .nav .btn{width:44px;min-height:44px;padding:0}
+}
+@media (max-height:620px) and (max-width:899px){
+  .desc{display:none}.intro .note{display:none}
+  .intro h1{font-size:30px}
+}
+
+/* desktop: photo and card side by side */
+@media (min-width:900px) and (orientation:landscape){
+  :root{--nav:72px}
+  .brand{font-size:20px}
+  .nav ul{display:flex}
+  .hero .fig{left:var(--gut);right:calc(var(--cw) + 2 * var(--gut));top:var(--nav);bottom:24px}
+  .intro,.hero .card{left:auto;right:var(--gut);bottom:auto;top:50%;width:var(--cw);text-align:left}
+  .intro{transform:translateY(-50%)}
+  .hero .card{transform:translateY(-50%)}
+  .intro h1{font-size:clamp(52px,5.6vw,92px)}
+  .intro .tag{font-size:clamp(24px,2vw,30px)}
+  .intro .note{margin-left:0}
+  .hint{justify-content:flex-start}
+  .scene .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,var(--cw));grid-template-rows:minmax(0,1fr);align-items:center;gap:var(--gut);padding:calc(var(--nav) + 4px) var(--gut) 24px}
+  .scene .fig{height:100%}
+  .scene[data-side=right] .stage{grid-template-columns:minmax(0,var(--cw)) minmax(0,1.15fr)}
+  .scene[data-side=right] .fig{order:2}
+  .ghost-code{top:auto;bottom:2svh;font-size:clamp(140px,21vw,330px)}
+}
+
+/* visit */
+.visit{position:relative;z-index:1;padding:clamp(72px,10vw,140px) var(--gut) clamp(48px,6vw,80px);
+  background:radial-gradient(60% 50% at 50% 0,rgba(214,178,110,.12),transparent 70%)}
+.visit-in{max-width:1200px;margin:0 auto;display:grid;gap:clamp(36px,5vw,64px)}
+.visit h2{margin:0 0 16px;font:400 clamp(34px,4.4vw,52px)/1.05 var(--display);text-wrap:balance;max-width:18ch}
+.visit p{margin:0 0 26px;color:var(--mist);max-width:34rem}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 30px;padding:20px 0;border-block:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mist);margin-bottom:6px}
+.facts dd{margin:0;font:500 clamp(24px,2.6vw,34px)/1.1 var(--display);color:var(--gold-hi);white-space:nowrap}
+.facts dd small{font:400 15px/1.3 var(--body);color:var(--ivory);white-space:normal}
+address{font-style:normal;font:400 22px/1.4 var(--display);margin-bottom:14px}
+.phones{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:26px}
+.phones a{font-size:17px;text-decoration:none;color:var(--ivory);white-space:nowrap}
+.phones a:hover{color:var(--gold-hi)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;list-style:none;margin:0;padding:0}
+.tray li{width:calc((100% - 28px) / 3)}
+.tray a{display:block;text-decoration:none}
+.tray img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:10px;border:1px solid var(--line);transition:transform .5s var(--ease),border-color .5s}
+.tray a:hover img{transform:translateY(-4px);border-color:var(--gold)}
+.tray span{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--mist)}
+.tray b{font:500 13px/1.4 var(--brand);letter-spacing:.06em;color:var(--gold-hi)}
+@media (min-width:900px){
+  .visit-in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+  .tray li{width:calc((100% - 28px) / 3)}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr;gap:12px}
+  .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .actions .btn{flex:1 1 calc(50% - 6px)}
+  .actions .btn:first-child{flex-basis:100%}
+}
+.foot{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:26px var(--gut) 30px;border-top:1px solid var(--line);font-size:13px;color:var(--mist)}
+.foot .brand{font-size:15px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spark,.track,.hint i,.intro>*{animation:none}
+  .spark{opacity:.6}
+  .card,.card>*{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff8e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="star" viewBox="-50 -50 100 100"><circle r="16" fill="url(#sg)"/><path d="M0-50C2.5-9 9-2.5 50 0 9 2.5 2.5 9 0 50-2.5 9-9 2.5-50 0-9-2.5-2.5-9 0-50Z" fill="#fff"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path fill="currentColor" d="M9.2 7.9c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.5 1.9 2.6 2.4.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .6-.3 1.3-1 1.6-.6.3-1.4.3-2.5-.1-2-.8-3.6-2.4-4.3-4.3-.4-1-.3-1.9.1-2.5.3-.6.7-.9 1-.9Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="base" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Balaji Jewels</a>
+  <ul>
+    <li><a href="#n0052" data-nav="top">Bridal</a></li>
+    <li><a href="#n0053" data-nav="n0053">Cascade</a></li>
+    <li><a href="#n0058" data-nav="n0058">Emerald</a></li>
+    <li><a href="#n0050" data-nav="n0050">Ruby</a></li>
+    <li><a href="#er0052" data-nav="er0052">Earrings</a></li>
+    <li><a href="#visit" data-nav="visit">Visit</a></li>
+  </ul>
+  <a class="btn" data-wa href="https://wa.me/918830719540" target="_blank" rel="noopener" aria-label="Message Balaji Jewels on WhatsApp"><svg aria-hidden="true"><use href="#chat"/></svg><span>WhatsApp</span></a>
+</header>
+
+<main>
+  <!-- 1 · hero: the case opens on the bridal set -->
+  <section class="hero" id="top" data-scene>
+    <span id="n0052" style="position:absolute;top:120svh"></span>
+    <div class="stage">
+      <div class="fig">
+        <div class="photo" style="--ar:.826;--tone:rgba(222,180,100,.2)" data-spark="26,35;18.4,47.6;65.5,58.4;77.1,51.7;85.8,42.7;42.5,60.4;77.5,28.4">
+          <div class="halo" style="--e:1"></div>
+          <img src="assets/n0052-1100.webp" srcset="assets/n0052-640.webp 640w, assets/n0052-1100.webp 1100w" sizes="(min-width:900px) 55vw, 100vw" width="1100" height="1332" fetchpriority="high" alt="N0052 bridal necklace set with matching long earrings, on a green velvet bust">
+        </div>
+      </div>
+      <div class="spot" aria-hidden="true"></div>
+      <div class="intro">
+        <p class="where">Indira Nagar, Nashik</p>
+        <h1>Balaji Jewels</h1>
+        <p class="tag">CZ diamond jewellery for every occasion</p>
+        <p class="note">Five pieces from the new catalogue, shown one at a time.</p>
+        <div class="hint" aria-hidden="true"><i></i>Scroll to open the case</div>
+      </div>
+      <article class="card">
+        <p class="kind">Bridal · necklace and earrings</p>
+        <h2>The statement set</h2>
+        <p class="desc">A full bib of pear and round stones in open-work frames, with long matching drops for the ears.</p>
+        <div class="meta"><span class="code">N0052</span><span class="price">₹5,699</span></div>
+        <a class="btn" data-wa="N0052|₹5,699" href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Ask about N0052</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-label="Trendy designs, premium quality, 3-cut zirconia, trusted supplier">
+    <div class="track" aria-hidden="true">
+      <span>Trendy designs<b></b>Premium quality<b></b>3-cut zirconia<b></b>Trusted supplier<b></b>Necklace sets<b></b>Earrings<b></b>Pendants<b></b>Bracelets<b></b>Rings<b></b></span>
+      <span>Trendy designs<b></b>Premium quality<b></b>3-cut zirconia<b></b>Trusted supplier<b></b>Necklace sets<b></b>Earrings<b></b>Pendants<b></b>Bracelets<b></b>Rings<b></b></span>
+    </div>
+  </div>
+
+  <!-- 2 · cascade -->
+  <section class="scene" id="n0053" data-scene data-side="left" style="--tilt:-5deg;--tone:rgba(190,215,255,.16)">
+    <div class="stage">
+      <div class="ghost-code" aria-hidden="true">N0053</div>
+      <div class="fig">
+        <div class="photo" style="--ar:.833" data-spark="83.1,32.2;15.7,32.3;80.2,43.1;25.3,47.2;41.8,77.9;42.2,66.5">
+          <div class="halo"></div>
+          <img src="assets/n0053-1100.webp" srcset="assets/n0053-640.webp 640w, assets/n0053-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="1320" loading="lazy" alt="N0053 cascade necklace set with curved earrings">
+        </div>
+      </div>
+      <article class="card">
+        <p class="kind">Evening · necklace and earrings</p>
+        <h2>The cascade set</h2>
+        <p class="desc">Rows of pear-cut stones meet in a swirl just off centre and fall as a tassel. The earrings curve to match.</p>
+        <div class="meta"><span class="code">N0053</span><span class="price">₹3,499</span></div>
+        <a class="btn" data-wa="N0053|₹3,499" href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Ask about N0053</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 · emerald -->
+  <section class="scene" id="n0058" data-scene data-side="right" style="--tilt:5deg;--tone:rgba(30,190,110,.2)">
+    <div class="stage">
+      <div class="ghost-code" aria-hidden="true">N0058</div>
+      <div class="fig">
+        <div class="photo" style="--ar:.869" data-spark="19.7,40.7;23.4,50.2;83.6,32.3;29,59.7;77.2,44.2;43.3,75.2;70.3,62.8">
+          <div class="halo"></div>
+          <img src="assets/n0058-1100.webp" srcset="assets/n0058-640.webp 640w, assets/n0058-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="1266" loading="lazy" alt="N0058 necklace set with emerald-green and white baguette stones">
+        </div>
+      </div>
+      <article class="card">
+        <p class="kind">Colour · necklace and earrings</p>
+        <h2>Emerald-green baguette set</h2>
+        <p class="desc">Green stones set between white baguettes and marquise leaves, on a fine chain with an extender.</p>
+        <div class="meta"><span class="code">N0058</span><span class="price">₹1,799</span></div>
+        <a class="btn" data-wa="N0058|₹1,799" href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Ask about N0058</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 · ruby -->
+  <section class="scene" id="n0050" data-scene data-side="left" style="--tilt:-4deg;--tone:rgba(225,40,75,.2)">
+    <div class="stage">
+      <div class="ghost-code" aria-hidden="true">N0050</div>
+      <div class="fig">
+        <div class="photo" style="--ar:.766" data-spark="79.2,27.8;23.9,35.8;56.4,56;34.7,47.8;77.1,36.1;66.7,51.8;44.3,55.3">
+          <div class="halo"></div>
+          <img src="assets/n0050-1100.webp" srcset="assets/n0050-640.webp 640w, assets/n0050-1100.webp 1098w" sizes="(min-width:900px) 50vw, 100vw" width="1098" height="1433" loading="lazy" alt="N0050 necklace set with a ruby-red pear drop">
+        </div>
+      </div>
+      <article class="card">
+        <p class="kind">Colour · necklace and earrings</p>
+        <h2>Ruby-red drop set</h2>
+        <p class="desc">A slim line of round stones gathers into a leaf motif and a single ruby-red pear. Light enough for every day.</p>
+        <div class="meta"><span class="code">N0050</span><span class="price">₹1,799</span></div>
+        <a class="btn" data-wa="N0050|₹1,799" href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Ask about N0050</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5 · sapphire earrings -->
+  <section class="scene" id="er0052" data-scene data-side="right" style="--tilt:4deg;--tone:rgba(80,90,255,.24)">
+    <div class="stage">
+      <div class="ghost-code" aria-hidden="true">ER0052</div>
+      <div class="fig">
+        <div class="photo" style="--ar:1.094" data-spark="72.3,35.8;28.5,35.5;33.6,50.9;69.7,13;14.3,68.1;28.5,12;81.6,59.5">
+          <div class="halo"></div>
+          <img src="assets/er0052-1100.webp" srcset="assets/er0052-640.webp 640w, assets/er0052-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="1005" loading="lazy" alt="ER0052 sapphire-blue pear drop earrings with a double halo">
+        </div>
+      </div>
+      <article class="card">
+        <p class="kind">Earrings</p>
+        <h2>Sapphire-blue halo drops</h2>
+        <p class="desc">Deep blue pears inside a double halo of white stones, hung from an oval blue top.</p>
+        <div class="meta"><span class="code">ER0052</span><span class="price">₹799</span></div>
+        <a class="btn" data-wa="ER0052|₹799" href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Ask about ER0052</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section class="visit" id="visit" data-scene>
+    <div class="visit-in">
+      <div>
+        <h2>Send the code on WhatsApp, or see it in the shop</h2>
+        <p>Every piece here is from the current Balaji Jewels catalogue. Message the code to check availability, or come in and see the full range.</p>
+        <dl class="facts">
+          <div><dt>Necklace sets from</dt><dd>₹1,099</dd></div>
+          <div><dt>Earrings from</dt><dd>₹399</dd></div>
+          <div><dt>Also in store</dt><dd><small>Pendants, bracelets and rings</small></dd></div>
+        </dl>
+        <address>Comely Jewels<br>Shop No. 5119, Roongta Shopping Hub,<br>Indira Nagar, Nashik</address>
+        <div class="phones">
+          <a href="tel:+918830719540">+91 88307 19540</a>
+          <a href="tel:+918793088090">+91 87930 88090</a>
+        </div>
+        <div class="actions">
+          <a class="btn" data-wa href="https://wa.me/918830719540" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Message on WhatsApp</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Roongta+Shopping+Hub+Indira+Nagar+Nashik" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="btn ghost" href="https://www.instagram.com/balaji_jwels" target="_blank" rel="noopener">@balaji_jwels</a>
+        </div>
+      </div>
+      <ul class="tray" aria-label="The five pieces">
+        <li><a href="#n0052"><img src="assets/n0052-640.webp" alt="" loading="lazy"><span><b>N0052</b>₹5,699</span></a></li>
+        <li><a href="#n0053"><img src="assets/n0053-640.webp" alt="" loading="lazy"><span><b>N0053</b>₹3,499</span></a></li>
+        <li><a href="#n0058"><img src="assets/n0058-640.webp" alt="" loading="lazy"><span><b>N0058</b>₹1,799</span></a></li>
+        <li><a href="#n0050"><img src="assets/n0050-640.webp" alt="" loading="lazy"><span><b>N0050</b>₹1,799</span></a></li>
+        <li><a href="#er0052"><img src="assets/er0052-640.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>ER0052</b>₹799</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top">Balaji Jewels</a>
+  <span>Balaji Jewels Trading Company · Nashik</span>
+  <span>Prototype · photos from the Balaji Jewels catalogue</span>
+</footer>
+
+<script>
+{
+  const WA = '918830719540';
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desk = matchMedia('(min-width: 900px) and (orientation: landscape)');
+
+  /* WhatsApp links with the piece pre-filled */
+  for (const a of document.querySelectorAll('[data-wa]')) {
+    const [code, price] = (a.dataset.wa || '').split('|');
+    const msg = code ? `Hi Balaji Jewels, I'd like to know more about ${code} (${price}).` : `Hi Balaji Jewels, I saw your collection and would like to know more.`;
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  }
+
+  /* glints on the brightest stones */
+  for (const ph of document.querySelectorAll('[data-spark]')) {
+    ph.dataset.spark.split(';').forEach((pt, i) => {
+      const [x, y] = pt.split(',');
+      const s = document.createElement('span');
+      s.className = 'spark';
+      s.style.cssText = `--x:${x}%;--y:${y}%;--s:${(22 + (i * 7) % 18)}px;--d:${(i * 0.53 + Math.random() * .4).toFixed(2)}s`;
+      s.innerHTML = '<svg aria-hidden="true"><use href="#star"/></svg>';
+      ph.appendChild(s);
+    });
+  }
+
+  const hero = document.querySelector('.hero');
+  const hStage = hero.querySelector('.stage');
+  const hFig = hero.querySelector('.fig');
+  const hPhoto = hero.querySelector('.photo');
+  const hCard = hero.querySelector('.card');
+  const spot = hero.querySelector('.spot');
+  const intro = hero.querySelector('.intro');
+  const scenes = [...document.querySelectorAll('.scene')];
+  const prog = document.querySelector('.prog');
+  const nav = document.querySelector('.nav');
+  const visit = document.getElementById('visit');
+  const Z0 = 1.8;
+  let g = { dx: 0, dy: 0, zend: 1, ox: 0, oy: 0, hole: 150 };
+
+  /* where the hero photo starts, and where it must land so the card has room */
+  function measure() {
+    const W = hStage.clientWidth;
+    const L = hFig.offsetLeft + hPhoto.offsetLeft, T = hFig.offsetTop + hPhoto.offsetTop;
+    const w = hPhoto.offsetWidth, h = hPhoto.offsetHeight, ar = w / h;
+    let box;
+    if (desk.matches) box = { x: L, y: T, w, h };
+    else {
+      const top = hFig.offsetTop + 2, bottom = hCard.offsetTop - 10;
+      box = { x: 8, y: top, w: W - 16, h: Math.max(120, bottom - top) };
+    }
+    const TW = Math.min(box.w, box.h * ar), TH = TW / ar;
+    const TL = box.x + (box.w - TW) / 2, TT = box.y + (box.h - TH) / 2;
+    const ox = L + .5 * w, oy = T + .4 * h;
+    g = { zend: TW / w, dx: TL + .5 * TW - ox, dy: TT + .4 * TH - oy, ox, oy, hole: Math.min(.3 * h, W * .42) };
+  }
+
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    nav.classList.toggle('solid', visit.getBoundingClientRect().top < 90);
+
+    /* hero */
+    const r = hero.getBoundingClientRect();
+    if (r.bottom > 0) {
+      const p = clamp(-r.top / (r.height - vh));
+      const k = ease(clamp(p / .5)), t = clamp(p / .26);
+      const z = Z0 + (g.zend - Z0) * k;
+      hPhoto.style.transform = `translate3d(${(g.dx * k).toFixed(1)}px,${(g.dy * k).toFixed(1)}px,0) scale(${z.toFixed(4)})`;
+      const open = clamp(k / .92);
+      spot.style.opacity = (1 - clamp((k - .6) / .4)).toFixed(3);
+      spot.style.visibility = k >= .999 ? 'hidden' : 'visible';
+      spot.style.setProperty('--sx', (g.ox + g.dx * k).toFixed(1) + 'px');
+      spot.style.setProperty('--sy', (g.oy + g.dy * k).toFixed(1) + 'px');
+      spot.style.setProperty('--r', (g.hole * (1 + open * open * 3.5)).toFixed(1) + 'px');
+      intro.style.opacity = (1 - t).toFixed(3);
+      intro.style.visibility = t >= 1 ? 'hidden' : 'visible';
+      intro.style.translate = `0 ${(-t * 36).toFixed(1)}px`;
+      hero.classList.toggle('done', p > .5);
+    }
+
+    /* product scenes */
+    for (const s of scenes) {
+      const b = s.getBoundingClientRect();
+      if (b.bottom < -40 || b.top > vh + 40) continue;
+      const e = reduce ? 1 : ease(clamp((vh - b.top) / (vh * .95)));
+      const p = clamp(-b.top / (b.height - vh));
+      s.style.setProperty('--e', e.toFixed(4));
+      s.style.setProperty('--p', p.toFixed(4));
+      s.classList.toggle('on', e > .55);
+    }
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+
+  /* pause glints off-screen, highlight the nav */
+  const links = document.querySelectorAll('[data-nav]');
+  const vis = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('idle', !en.isIntersecting)));
+  const navObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.dataset.nav === en.target.id));
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('[data-scene]').forEach(el => { vis.observe(el); navObs.observe(el); });
+
+  const relayout = () => { measure(); frame(); };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', relayout);
+  desk.addEventListener('change', relayout);
+  if (document.fonts) document.fonts.ready.then(relayout);
+  addEventListener('load', relayout);
+  relayout();
+}
+</script>
+</body>
+</html>
